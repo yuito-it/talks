@@ -360,6 +360,10 @@ importers:
       vue:
         specifier: ^3.5.28
         version: 3.5.49(typescript@6.0.3)
+    devDependencies:
+      '@slidev/export':
+        specifier: ^54.0.0
+        version: 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(mermaid@12.4.1)(monaco-editor@0.56.0)(playwright-chromium@1.66.1)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
 
   slides/2027/unipro-lt-newyear:
     dependencies:
@@ -371,7 +375,7 @@ importers:
         version: 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(monaco-editor@0.56.0)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
       '@slidev/cli':
         specifier: ^54.0.0
-        version: 54.0.0(bcd2e2f8548d3e35a38b8ff874fb3e4e)
+        version: 54.0.0(44971cc092aa19534ec8fd07a8d8ca70)
       '@slidev/theme-default':
         specifier: latest
         version: 0.25.0
@@ -1102,6 +1106,15 @@ packages:
       pptxgenjs: ^4.0.0
     peerDependenciesMeta:
       pptxgenjs:
+        optional: true
+
+  '@slidev/export@54.0.0':
+    resolution: {integrity: sha512-9B/SAmbEKZud6aTbZCyKL/CKCnWZ5WiDkyKxImruEnnaY8PFwOr/8/LHDuyJfgS1oWjbAUuSwkRmPHbbftBhgA==}
+    engines: {node: '>=22.22.0'}
+    peerDependencies:
+      playwright-chromium: ^1.10.0
+    peerDependenciesMeta:
+      playwright-chromium:
         optional: true
 
   '@slidev/parser@52.20.1':
@@ -4437,7 +4450,7 @@ snapshots:
       - unloader
       - webpack
 
-  '@slidev/cli@54.0.0(bcd2e2f8548d3e35a38b8ff874fb3e4e)':
+  '@slidev/cli@54.0.0(44971cc092aa19534ec8fd07a8d8ca70)':
     dependencies:
       '@antfu/ni': 30.7.0
       '@antfu/utils': 9.3.0
@@ -4499,6 +4512,7 @@ snapshots:
     optionalDependencies:
       '@slidev/addon-anime': 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(mermaid@12.4.1)(monaco-editor@0.56.0)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
       '@slidev/addon-mermaid': 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(monaco-editor@0.56.0)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      '@slidev/export': 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(mermaid@12.4.1)(monaco-editor@0.56.0)(playwright-chromium@1.66.1)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
       playwright-chromium: 1.66.1
     transitivePeerDependencies:
       - '@devframes/agentic'
@@ -4696,6 +4710,54 @@ snapshots:
       - rolldown
       - rollup
       - solid-js
+      - srvx
+      - supports-color
+      - svelte
+      - typescript
+      - unloader
+      - vite
+      - webpack
+
+  '@slidev/export@54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(mermaid@12.4.1)(monaco-editor@0.56.0)(playwright-chromium@1.66.1)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      '@antfu/utils': 9.3.0
+      '@lillallol/outline-pdf': 4.0.0
+      '@slidev/parser': 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(mermaid@12.4.1)(monaco-editor@0.56.0)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      '@slidev/types': 54.0.0(@oxc-project/types@0.164.0)(@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.49(typescript@6.0.3)))(@vue/compiler-sfc@3.5.49)(cac@7.1.1)(katex@0.18.10)(mermaid@12.4.1)(monaco-editor@0.56.0)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      ansis: 4.6.2
+      cli-progress: 3.12.0
+      mlly: 1.8.2
+      pathe: 2.0.3
+      pdf-lib: 1.17.1
+      pptxgenjs: 4.0.1
+      resolve-global: 2.0.0
+    optionalDependencies:
+      playwright-chromium: 1.66.1
+    transitivePeerDependencies:
+      - '@devframes/agentic'
+      - '@farmfe/core'
+      - '@oxc-project/types'
+      - '@pinia/colada'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - '@svgr/core'
+      - '@svgx/core'
+      - '@unocss/astro'
+      - '@unocss/postcss'
+      - '@unocss/webpack'
+      - '@vitejs/plugin-vue-jsx'
+      - '@vue/compiler-sfc'
+      - '@vue/compiler-vapor'
+      - bun-types-no-globals
+      - cac
+      - esbuild
+      - katex
+      - mermaid
+      - monaco-editor
+      - ocache
+      - pinia
+      - rolldown
+      - rollup
       - srvx
       - supports-color
       - svelte
