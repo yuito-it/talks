@@ -1,62 +1,40 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-ROOT_DIR=$(pwd)
-mkdir -p "$ROOT_DIR/output"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUTPUT_DIR="$ROOT_DIR/output"
+NODE_SCRIPTS_DIR="$ROOT_DIR/scripts/node"
+SLIDES_DIR="$ROOT_DIR/slides"
 
-# Install theme packages first (each package under common/theme)
-for theme_pkg in $(find common/theme -type f -name package.json); do
-  theme_dir=$(dirname "$theme_pkg")
-  echo "Installing theme deps in $theme_dir"
-  (cd "$theme_dir" && npm install) || { echo "npm install failed in $theme_dir"; }
-done
+build_slide() {
+  local slide_dir="$1"
+  local rel_path="${slide_dir#"$SLIDES_DIR"/}"
+  local target_dir="$OUTPUT_DIR/$rel_path"
 
-cd "$ROOT_DIR/scripts/node"
-npm install
-cd "$ROOT_DIR"
-
-
-
-for pkg in $(find slides -type f -name package.json); do
-  slide_dir=$(dirname "$pkg")
-  echo "==== $slide_dir ===="
-
-  cd "$slide_dir" || { echo "cd failed: $slide_dir"; continue; }
-
-  echo "Installing dependencies..."
-  bun install || { echo "bun install failed in $slide_dir"; cd "$ROOT_DIR"; continue; }
-
-  rel_path=${slide_dir#slides/}
-  echo "Relative path: $rel_path"
+  echo "==== $rel_path ===="
 
   echo "Building slides..."
-  bun run build slides.md -o "./dist" --base "/$rel_path" --download "true" || {
-    echo "Build failed in $slide_dir"
-    cd "$ROOT_DIR"
-    continue
-  }
+  (cd "$slide_dir" && pnpm exec slidev build slides.md -o "./dist" --base "/$rel_path" --download "true")
 
-  target_dir="$ROOT_DIR/output/$rel_path"
+  rm -rf "$target_dir"
   mkdir -p "$target_dir"
-  cp -r "static" "$target_dir/static"
-  cp -r dist/* "$target_dir/"
+  cp -R "$slide_dir/dist/." "$target_dir/"
+  if [ -d "$slide_dir/static" ]; then
+    mkdir -p "$target_dir/static"
+    cp -R "$slide_dir/static/." "$target_dir/static/"
+  fi
   echo "Copied to $target_dir"
-  ls -l "$target_dir"
-
-  echo "Add json data..."
-  cd "$ROOT_DIR"
-  node "$ROOT_DIR/scripts/node/slideMetaJsonExporter.js" "$ROOT_DIR/slides/$rel_path/slides.md" "$rel_path" || {
-    echo "Failed to add json data in $slide_dir"
-    cd "$ROOT_DIR"
-    continue
-  }
 
   echo "Add redirect rules to vercel.json..."
-  cd "$ROOT_DIR"
-  node "$ROOT_DIR/scripts/node/vercel.js" "/$rel_path/(.*)" "/$rel_path/index.html" || {
-    echo "Failed to add redirect rules in $slide_dir"
-    cd "$ROOT_DIR"
-    continue
-  }
+  (cd "$ROOT_DIR" && node "$NODE_SCRIPTS_DIR/vercel.js" "/$rel_path/(.*)" "/$rel_path/index.html")
+}
 
-  cd "$ROOT_DIR"
+mkdir -p "$OUTPUT_DIR"
+
+echo "Installing dependencies..."
+(cd "$ROOT_DIR" && pnpm install)
+
+for package_json in "$SLIDES_DIR"/*/*/package.json; do
+  [ -f "$package_json" ] || continue
+  build_slide "$(dirname "$package_json")"
 done

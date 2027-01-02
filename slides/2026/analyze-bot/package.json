@@ -1,5 +1,5 @@
 {
-  "name": "recommend-seccamp",
+  "name": "analyze-bot",
   "type": "module",
   "private": true,
   "scripts": {

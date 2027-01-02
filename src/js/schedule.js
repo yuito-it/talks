@@ -1,30 +1,31 @@
-async function getSlides() {
-  const response = await fetch('/data/schedule.json');
-  const scheduleData = await response.json();
-  return scheduleData.data;
+import { fetchCollection } from "./data.js";
+
+const COLUMNS = [
+  (item) => item.date || "TBA",
+  (item) => item.event,
+  (item) => item.location,
+  (item) => item.topic,
+  (item) => item.language,
+];
+
+function createRow(item) {
+  const row = document.createElement("tr");
+  for (const getValue of COLUMNS) {
+    const cell = document.createElement("td");
+    cell.textContent = getValue(item);
+    row.appendChild(cell);
+  }
+  return row;
 }
 
-getSlides().then(data => {
-  const scheduleContainer = document.getElementById('schedule');
-  const table = scheduleContainer.querySelector('table');
-  const tableBody = table.querySelector('tbody');
-  data.forEach(item => {
-    const row = document.createElement('tr');
-    const dateCell = document.createElement('td');
-    dateCell.textContent = item.date || "TBA";
-    const eventCell = document.createElement('td');
-    eventCell.textContent = item.event;
-    const locationCell = document.createElement('td');
-    locationCell.textContent = item.location;
-    const topicCell = document.createElement('td');
-    topicCell.textContent = item.topic;
-    const langCell = document.createElement('td');
-    langCell.textContent = item.language;
-    row.appendChild(dateCell);
-    row.appendChild(eventCell);
-    row.appendChild(locationCell);
-    row.appendChild(topicCell);
-    row.appendChild(langCell);
-    tableBody.appendChild(row);
-  });
-});
+async function renderSchedule() {
+  const data = await fetchCollection("/data/schedule.json");
+  const tableBody = document
+    .getElementById("schedule")
+    .querySelector("table tbody");
+  for (const item of data) {
+    tableBody.appendChild(createRow(item));
+  }
+}
+
+renderSchedule();

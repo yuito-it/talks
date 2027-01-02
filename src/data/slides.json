@@ -1,4 +1,123 @@
 {
   "data": [
+    {
+      "topic": {
+        "title": "Git Tutorial",
+        "description": "Learn why we are using Git and how to use Git and GitHub simply.\n"
+      },
+      "slides": [
+        {
+          "event": "UniPro",
+          "location": "Online",
+          "date": "2025-08-09",
+          "export": {
+            "pdf": "2025/git-tutorial/pdf",
+            "slides": "2025/git-tutorial"
+          }
+        }
+      ]
+    },
+    {
+      "topic": {
+        "title": "Recommend Secamp",
+        "description": "セキュリティ・キャンプに行って学んできたことを話します。\n"
+      },
+      "slides": [
+        {
+          "event": "UniProject Summer LT 2025",
+          "location": "Online",
+          "date": "2025-08-30",
+          "export": {
+            "pdf": "2025/recommend-seccamp/pdf",
+            "slides": "2025/recommend-seccamp"
+          }
+        }
+      ]
+    },
+    {
+      "topic": {
+        "title": "Starting K8s (and enhancing security)",
+        "description": "K8sやってるよっていう話と広告とセキュリティやり始めたよという話。\n"
+      },
+      "slides": [
+        {
+          "event": "All-Japan Security Camp 2025",
+          "location": "Tokyo",
+          "date": "2025-08-14",
+          "export": {
+            "pdf": "2025/seccamp/pdf",
+            "slides": "2025/seccamp"
+          }
+        }
+      ]
+    },
+    {
+      "topic": {
+        "title": "Next Step of UniQUE and K8s",
+        "description": "Kubernetesマルチテナントの今後とUniQUEの完成と活用に関して話します。\n"
+      },
+      "slides": [
+        {
+          "event": "UniProject Winter LT 2025",
+          "location": "Online",
+          "date": "2025-12-25",
+          "export": {
+            "pdf": "2025/unipro-winter/pdf",
+            "slides": "2025/unipro-winter"
+          }
+        }
+      ]
+    },
+    {
+      "topic": {
+        "title": "統一化と構造化で考える〜スライドの極意〜",
+        "description": "スライド制作における統一と構造化を大切さ、綺麗なスライドの作り方を伝えます。\n"
+      },
+      "slides": [
+        {
+          "event": "N/S/R Yokkaichi Campus Pavilion 2026",
+          "location": "Yokkaichi",
+          "date": "2026-02-29",
+          "export": {
+            "pdf": "2026/ai-search/pdf",
+            "slides": "2026/ai-search"
+          }
+        }
+      ]
+    },
+    {
+      "topic": {
+        "title": "DiscordAnalyzeBot - コミュニティ会話を可視化する Discord Bot",
+        "description": "Discord の会話ログを収集し、解析して、ワードクラウドなどで可視化する Bot の LT です。\n"
+      },
+      "slides": [
+        {
+          "event": "LT",
+          "location": "Online",
+          "date": "2026-03-15",
+          "export": {
+            "pdf": "2026/analyze-bot/pdf",
+            "slides": "2026/analyze-bot"
+          }
+        }
+      ]
+    },
+    {
+      "topic": {
+        "title": "UniQUE - 内製OAuth2/OIDC認証基盤のセキュリティ実装",
+        "description": "UniProject向けに開発した統合認証基盤におけるセキュリティ対策の実装について紹介します。\n"
+      },
+      "slides": [
+        {
+          "event": "セキュリティ・キャンプフォーラム 2026",
+          "location": "Online",
+          "date": "2026-02-14",
+          "export": {
+            "pdf": "2026/seccamp-forum/pdf",
+            "slides": "2026/seccamp-forum"
+          }
+        }
+      ]
+    }
   ]
 }

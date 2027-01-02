@@ -118,6 +118,16 @@
   opacity: 0.85;
 }
 
+.slidev-copyright {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 0rem;
+  z-index: 10;
+  height: 60px;
+  opacity: 0.65;
+  font-size: 0.9rem;
+}
+
 .slidev-layout.intro-image,
 .slidev-layout.intro {
   @apply h-full text-black;

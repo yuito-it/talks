@@ -17,7 +17,8 @@ const style = computed(() => handleBackground(props.image))
   <div class="grid grid-cols-2 w-full h-full">
     <div class="slidev-layout default image-right my-auto" :class="props.class">
       <slot />
-      <img class="slidev-logo-bottomright" src="/static/imgs/logo.png" alt="logo" />
+      <span class="slidev-copyright">(c) 2027 Yuito Akatsuki All rights reserved</span>
+      <img class="slidev-logo-bottomright" src="../static/imgs/logo.png" alt="logo" />
     </div>
     <div class="my-14 mr-14" :style="style" />
   </div>

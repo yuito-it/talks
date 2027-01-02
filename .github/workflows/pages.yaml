@@ -1,5 +1,3 @@
-# .github/workflows/ci.yaml
-
 name: CI
 
 on: push
@@ -10,8 +8,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup bun
-        uses: oven-sh/setup-bun@v2
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 25
+          check-latest: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
 
       - name: Run the script
         run: scripts/allbuild.sh
@@ -32,10 +38,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-
       - name: Setup node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 25
           check-latest: true
@@ -49,35 +53,37 @@ jobs:
       - name: Test
         run: tree output
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
 
       - name: Install Vercel CLI
-        run: npm install -g vercel
+        run: |
+          pnpm add -g vercel
+          echo "$(pnpm bin -g)" >> "$GITHUB_PATH"
 
       - name: Link Vercel Project
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           cd output
-          vercel link --token=${{secrets.VERCEL_TOKEN}} --project ${{secrets.PROJECT_ID}} --yes
+          vercel link --token="$VERCEL_TOKEN" --project "${{ secrets.PROJECT_ID }}" --yes
 
       - name: Deploy with Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           cd output
-          vercel deploy --prod -f --token=${{secrets.VERCEL_TOKEN}} > deployment-url.txt 2>error.txt
+          vercel deploy --prod -f --token="$VERCEL_TOKEN" > deployment-url.txt 2>error.txt
 
-      - name: Set release url
-        id: get_release_url
-        run: echo release_url="https://talks.yuito-it.jp" >> $GITHUB_OUTPUT
-
-      - name: Faild Log
+      - name: Failure Log
         if: failure()
         run: |
-          if [ -s error.txt ]; then
-            cat error.txt
+          if [ -s output/error.txt ]; then
+            cat output/error.txt
             exit 1
           fi
 
       - name: Show Deployment URL
-        run: |
-          deploy_url="https://talks.yuito-it.jp" >> $GITHUB_ENV
-          echo "Deployment URL: $deploy_url"
+        run: echo "Deployment URL: https://talks.yuito-it.jp"

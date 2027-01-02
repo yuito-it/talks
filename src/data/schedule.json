@@ -41,6 +41,13 @@
       "location": "Tokyo",
       "topic": "UniQUE - 内製OAuth2/OIDC認証基盤のセキュリティ実装",
       "language": "日本語"
+    },
+    {
+      "date": "2027-01-03",
+      "event": "UniProject LT大会 2027 正月の陣",
+      "location": "Online",
+      "topic": "GitHubを使ってセキュアかつ効率的にインフラを管理する",
+      "language": "日本語"
     }
   ]
 }
