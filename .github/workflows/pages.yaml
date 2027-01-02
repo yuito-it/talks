@@ -19,7 +19,6 @@ jobs:
         with:
           cache: true
 
-
       - name: Run the script
         run: scripts/allbuild.sh
 
@@ -57,7 +56,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          cache: true
+          version: 12
 
       - name: Install Vercel CLI
         run: |
