@@ -86,4 +86,5 @@ jobs:
           fi
 
       - name: Show Deployment URL
-        run: echo "Deployment URL: https://talks.yuito-it.jp"
+        run: |
+          echo "Deployment URL: https://talks.yuito-it.jp"
